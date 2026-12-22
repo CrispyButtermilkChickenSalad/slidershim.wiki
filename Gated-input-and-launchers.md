@@ -1,16 +1,33 @@
 # Gated input and launchers
 
-## Current installed v0.6.7 status
+## Keyboard gate (v0.6.9 development build)
+
+The optional keyboard gate now defaults on when no `keyboardGated` preference
+exists, including in older configurations. An explicit saved off setting is
+preserved. Toggle **Gate keyboard output to configured games** and Apply to
+change it. When on, SliderShim-generated slider and vendor-HID air keys are
+available only while a configured exact game executable is running or during
+the ten-second Test. Configure the game's absolute executable path. Stopping a
+test does not override a running game; hiding the window, Apply or Quit ends
+the test. Native USB keyboards, gamepad output and lighting are unaffected.
+
+When the gate is off, keys can reach any focused application until SliderShim
+quits. Firmware, ports, polling and key mappings are unchanged. The owner
+confirmed that installed v0.6.8 still works with X-VERSE-X and reported the
+slider delay fixed. The default-on v0.6.9 is a development build, not a new
+stable release. See the [feature branch](https://github.com/CrispyButtermilkChickenSalad/slidershim/tree/crispybuttermilkchickensalad-slider-and-air-lighting).
+
+## Historical v0.6.7 status
 
 This is an experimental feature-branch build, not a new stable release.
 The hardware owner confirmed that Reactive 16 -> Chunithm Named Pipe clears the
 old colors while slider input preview continues responding. Logs confirmed
 lighting-only updates without restarting slider, keyboard or air input.
-Startup Diva information-handshake stalls and random gameplay slider-note drops
-remain unresolved. Resource counters did not establish their cause, and no
-frame-time or per-input trace was captured.
+At the time, startup Diva information-handshake stalls and random gameplay
+slider-note drops were unresolved. Resource counters did not establish their
+cause, and no frame-time or per-input trace was captured.
 
-The installed host is **ungated**: game detection does not enable or disable
+The v0.6.7 host was **ungated**: game detection did not enable or disable
 keyboard output. Quit SliderShim to stop output; keys can reach any focused app.
 Test/Stop controls are absent, and legacy `test`/`stop` pipe requests return errors.
 Fault blocking, the independent key-release guardian and stale-air releases remain.
@@ -30,8 +47,8 @@ Source and README:
 ## Historical v0.6.5 behavior
 
 The remaining sections describe the earlier v0.6.5 build, including its then-current
-USB-keyboard firmware and COM8 routing. They do not describe the installed v0.6.7
-host or retained vendor-HID firmware.
+USB-keyboard firmware and COM8 routing. They do not describe the current host
+or retained vendor-HID firmware.
 
 v0.6.5 is an experimental prerelease. It adds default-off host keyboard
 emulation, configured-game detection, timed testing, game launch buttons and
